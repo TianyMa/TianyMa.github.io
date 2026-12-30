@@ -1,0 +1,8 @@
+---
+# Override the theme page at the same path. The root robots.txt sets the policy.
+layout: null
+permalink: /assets/robots.txt
+sitemap: false
+---
+User-agent: *
+Disallow: /

@@ -7,9 +7,9 @@
   "alternateName": "Haotian Ma",
   "url": "{{ site.url }}",
   "image": "{{ site.avatar | absolute_url }}",
-  "email": "{{ site.social.email }}",
   "jobTitle": "Quantitative Researcher",
-  "description": "Quantitative modelling and optimisation under uncertainty for energy and AI infrastructure.",
+  "description": {{ site.description | jsonify }},
+  "homeLocation": {"@type": "City", "name": "London, UK"},
   "alumniOf": [
     {
       "@type": "CollegeOrUniversity",
@@ -32,7 +32,7 @@
     "@type": "EducationalOccupationalCredential",
     "credentialCategory": "degree",
     "educationalLevel": "PhD",
-    "name": "PhD in Systems Modelling and Optimisation",
+    "name": "PhD",
     "recognizedBy": {
       "@type": "CollegeOrUniversity",
       "name": "University College London"
@@ -47,10 +47,9 @@
     "Optimisation under Uncertainty",
     "Monte Carlo Simulation",
     "Mixed-Integer Optimisation",
-    "Energy Systems Modelling",
-    "Data Centre Infrastructure",
-    "PEM Electrolysis",
-    "Techno-Economic Analysis"
+    "Statistical Forecasting",
+    "Forward Pricing",
+    "Investment Research"
   ]
 }
 </script>

@@ -1,0 +1,13 @@
+/* Only prose and figures. Keep navigation, editable fields and contact details usable. */
+:where([data-prose],main .content) {
+  -webkit-user-select:none;
+  user-select:none;
+}
+:where([data-prose],main .content) img {
+  -webkit-user-drag:none;
+  -webkit-touch-callout:none;
+}
+:where([data-prose],main .content) :is(input,textarea,[contenteditable="true"],[data-contact],[data-contact] *) {
+  -webkit-user-select:text;
+  user-select:text;
+}

@@ -24,11 +24,10 @@ timezone: Europe/London
 
 title: Tianyi Ma # the main title
 
-tagline: Quantitative Modelling & Optimisation under Uncertainty for Energy and AI Infrastructure # it will display as the sub-title
+tagline: Quantitative Researcher · London, UK
 
 description: >- # used by seo meta and the atom feed
-  Quantitative modelling and optimisation under uncertainty for energy and AI infrastructure:
-  Monte Carlo simulation, mixed-integer optimisation and lifecycle modelling for infrastructure decisions.
+  Tianyi Ma, a quantitative researcher based in London. Forecasting, pricing and investment decisions under uncertainty.
 
 # Fill in the protocol & hostname for your site.
 # e.g. 'https://username.github.io', note that it does not end with a '/'.
@@ -43,7 +42,6 @@ linkedin:
 social:
   # It will be displayed as the default author of the posts and the copyright owner in the Footer
   name: Tianyi Ma
-  email: Tianyi-ma@outlook.com
   links: # The first element serves as the copyright owner's link
     - https://github.com/TianyMa
     - https://www.linkedin.com/in/tyma/
@@ -190,6 +188,33 @@ compress_html:
     envs: [development]
 
 exclude:
+  - FACTS_REQUIRING_VERIFICATION.md
+  - _posts/Template.txt
+  - images/2024
+  - images/UCL-2024/ucl-decarbonization-research.webp
+  - images/UCL-2024/shanghai-jiaotong-university.webp
+  - images/UCL-2024/sjtu-ucl-joint-framework.webp
+  - images/UCL-2024/multi-electrochemical-energy-storage.webp
+  - images/UCL-2024/climate-policy-framework.webp
+  - images/UCL-2024/mes-optimization-framework.webp
+  - images/UCL-2024/pemwe-system-configuration-schematic.png
+  - images/UCL-2024/pemwe-system-prediction-framework.webp
+  - images/signature-tianyi-ma-v3.png
+  - images/signature-tianyi-ma-v5.png
+  # Keep working notes and funding applications out of Pages, feeds and search.
+  - _posts/2024-02-26-02262024.md
+  - _posts/2024-03-04-03042024.md
+  - _posts/2024-03-11-03112024.md
+  - _posts/2024-03-18-03182024.md
+  - _posts/2024-03-24-03242024.md
+  - _posts/2024-03-31-03312024.md
+  - _posts/2024-04-08-04082024.md
+  - _posts/2024-04-23-04232024.md
+  - _posts/2024-04-27-04272024.md
+  - _posts/2024-06-25-06252024.md
+  - _posts/2024-10-14-10142024.md
+  - _posts/2024-11-10-11102024.md
+  - _posts/2025-05-17-17052025.md
   - "*.gem"
   - "*.gemspec"
   - docs
