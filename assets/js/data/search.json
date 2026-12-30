@@ -10,7 +10,7 @@ swcache: true
     "categories": {{ post.categories | join: ', ' | jsonify }},
     "tags": {{ post.tags | join: ', ' | jsonify }},
     "date": {{ post.date | jsonify }},
-    "content": {{ post.description | default: post.title | jsonify }}
+    "content": {{ post.topic | default: "" | jsonify }}
   }{% unless forloop.last %},{% endunless %}
 {% endfor %}
 ]

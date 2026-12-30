@@ -1,13 +1,16 @@
-/* Only prose and figures. Keep navigation, editable fields and contact details usable. */
-:where([data-prose],main .content) {
-  -webkit-user-select:none;
-  user-select:none;
+/* Browser controls only. Never rely on these rules to keep private data secret. */
+body, body * {
+  -webkit-user-select: none;
+  user-select: none;
 }
-:where([data-prose],main .content) img {
-  -webkit-user-drag:none;
-  -webkit-touch-callout:none;
+body img, body svg, body a {
+  -webkit-user-drag: none;
 }
-:where([data-prose],main .content) :is(input,textarea,[contenteditable="true"],[data-contact],[data-contact] *) {
-  -webkit-user-select:text;
-  user-select:text;
+body img, body svg, body [data-contact], body [data-prose] {
+  -webkit-touch-callout: none;
+}
+/* Visitors retain control of the text they type in search boxes. */
+body input:not([type="range"]), body textarea, body [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
 }

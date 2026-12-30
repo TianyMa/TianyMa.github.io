@@ -11,7 +11,7 @@ description: Research notes by Tianyi Ma on forecast errors, valuation, model te
   <h1>Research journal</h1>
   <p class="intro">Weekly notes from my PhD, published results and small experiments in forecasting and valuation.</p>
   <p class="meta">Earlier entries were edited in December 2026. Dates refer to the original notes, research milestones or code revisions.</p>
-  <nav class="years" aria-label="Jump to year">{% for year in years %}<a href="#year-{{ year.name }}">{{ year.name }}</a>{% endfor %}<a href="/feed.xml">Atom feed</a></nav>
+  <nav class="years" aria-label="Jump to year">{% for year in years %}<a href="#year-{{ year.name }}">{{ year.name }}</a>{% endfor %}</nav>
 </header>
 {% for year in years %}
 <section class="year" id="year-{{ year.name }}">

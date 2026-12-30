@@ -11,33 +11,31 @@
     });
   }
 
-  // Discourage bulk copying. Never interfere with pasting, screen readers,
-  // keyboard navigation, the browser's link menu or text in editable controls.
-  const protectedAreas = document.querySelectorAll('[data-prose],main .content');
-  const exempt = 'input,textarea,select,[contenteditable="true"],[data-contact]';
-  const permitted = node => (node?.nodeType === 1 ? node : node?.parentElement)?.closest(exempt);
-  const onCopy = event => {
-    const selection = window.getSelection();
-    if (permitted(event.target) || !selection?.rangeCount || selection.isCollapsed) return;
-    if (permitted(selection.anchorNode) && permitted(selection.anchorNode) === permitted(selection.focusNode)) return;
-    for (let i=0; i<selection.rangeCount; i++) {
-      const range = selection.getRangeAt(i);
-      if (Array.from(protectedAreas).some(area => range.intersectsNode(area))) {
-        event.preventDefault();
-        return;
-      }
-    }
+  // Protect displayed content, including dynamically revealed contact text.
+  // Never read or overwrite clipboard data. Preserve editing of visitor input.
+  const editable = 'input:not([type="range"]),textarea,[contenteditable="true"]';
+  const userInput = target => target instanceof Element && target.closest(editable);
+  const protect = event => {
+    if (!userInput(event.target)) event.preventDefault();
   };
-  document.addEventListener('copy', onCopy);
-  document.addEventListener('cut', onCopy);
-  protectedAreas.forEach(area => {
-    area.addEventListener('dragstart', event => {
-      if (!event.target.closest('a,' + exempt)) event.preventDefault();
-    });
-    area.addEventListener('contextmenu', event => {
-      if (event.target.closest('img,figure svg') && !event.target.closest('a')) event.preventDefault();
-    });
-  });
+  for (const name of ['copy', 'cut', 'paste', 'dragstart', 'selectstart']) {
+    document.addEventListener(name, protect, true);
+  }
+  document.addEventListener('keydown', event => {
+    if (event.altKey || userInput(event.target)) return;
+    const key = event.key.toLowerCase();
+    const command = event.metaKey || event.ctrlKey;
+    if ((command && ['a','c','x','v','insert'].includes(key)) ||
+        (event.shiftKey && key === 'insert')) event.preventDefault();
+  }, true);
+  document.addEventListener('contextmenu', event => {
+    const node = event.target;
+    if (!(node instanceof Element) || userInput(node)) return;
+    if (node.closest('img,figure svg,#mail') ||
+        (node.closest('[data-prose],main .content') && !node.closest('a,button,summary,input'))) {
+      event.preventDefault();
+    }
+  }, true);
 
   // Assemble the address after a deliberate action, outside the static HTML and metadata.
   const show = document.getElementById('reveal');

@@ -15,10 +15,8 @@
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ site.avatar | absolute_url }}">
   <link rel="icon" href="/assets/img/profile.png" type="image/png">
-  <link rel="alternate" href="/feed.xml" type="application/atom+xml" title="Tianyi Ma">
   <link rel="stylesheet" href="/assets/css/portfolio.css">
   {% include reading.html %}
-  {% if page.url == '/' %}{% include schema-person.html %}{% endif %}
   <script>try { const t = localStorage.getItem('tm-colour'); if (['light','dark'].includes(t)) document.documentElement.dataset.mode=t; } catch {}</script>
 </head>
 <body>

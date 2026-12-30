@@ -1,25 +1,9 @@
-# Keep the main profile discoverable in conventional search.
-User-agent: Googlebot
-User-agent: Bingbot
-User-agent: Applebot
-User-agent: DuckDuckBot
-User-agent: Baiduspider
-Disallow: /contact/
-Disallow: /assets/js/data/
-Disallow: /feed.xml
-Disallow: /images/
-Allow: /
-
-# Restrict general crawlers, training crawlers and bulk archiving.
-User-agent: GPTBot
-User-agent: Google-Extended
-User-agent: Applebot-Extended
-User-agent: ClaudeBot
-User-agent: CCBot
-User-agent: Bytespider
-Disallow: /
-
 User-agent: *
 Disallow: /
 
-Sitemap: https://steedpower.com/sitemap.xml
+User-agent: AdsBot-Google
+User-agent: AdsBot-Google-Mobile
+User-agent: Mediapartners-Google
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Disallow: /
