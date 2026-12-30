@@ -1,66 +1,40 @@
 ---
 layout: home-professional
-description: London-based quantitative researcher at CATL with a PhD from UCL. Forecast combination, forward pricing and investment decisions under uncertainty.
+description: Tianyi Ma, London-based quantitative researcher at CATL and UCL PhD. Selected research, weekly notes, publications and code.
 ---
-<section class="hero" aria-labelledby="name">
-  <div class="bio">
-    <p class="kicker"><span class="rule"></span>Quantitative researcher</p>
+<div class="opening">
+  <section class="profile" aria-labelledby="name">
     <h1 id="name">Tianyi Ma</h1>
-    <p class="place"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16.5 8.1C16.5 12.3 10 18 10 18S3.5 12.3 3.5 8.1a6.5 6.5 0 1 1 13 0Z"/><circle cx="10" cy="8" r="2.2"/></svg>London, UK <span></span> PhD, University College London</p>
-    <p class="lede">I build forecasting and pricing models. At CATL, I assess technology investments, including how much it’s worth to bring a data centre online a year earlier.</p>
-    <div class="links"><a class="primary" href="/research/">Explore research <span aria-hidden="true">→</span></a><a href="https://www.linkedin.com/in/tyma/" class="out">LinkedIn</a></div>
-  </div>
-  <figure id="model" aria-label="Combining two forecasts">
-    <svg id="surface" viewBox="0 0 600 332" role="img" aria-labelledby="wire-title wire-description">
-      <title id="wire-title">Joint density of two forecast errors</title>
-      <desc id="wire-description">The surface illustrates two standard normal errors. As their correlation increases, the error of their average becomes more dispersed.</desc>
-      <g id="mesh"></g>
-    </svg>
-    <figcaption>
-      <div class="fig-head"><a href="/research/#forecast">Forecast error correlation <span aria-hidden="true">↗</span></a><output id="rho" for="corr">ρ = +0.45</output></div>
-      <input id="corr" type="range" min="-90" max="90" value="45" step="1" aria-label="Correlation of the two forecast errors" aria-describedby="explain">
-      <div class="fig-foot" id="explain"><span>Two standard normal errors</span><span>SD of mean <b id="sigma">0.851</b></span></div>
-    </figcaption>
-    <noscript><p>For two standard normal errors with correlation 0.45, the standard deviation of their mean is 0.851. <a href="/research/#forecast">Read the example →</a></p></noscript>
-  </figure>
-</section>
-<script src="/assets/js/surface.js" defer></script>
+    <p class="role">Quantitative researcher at CATL <span>·</span> London, UK</p>
+    <p>I build forecasting and pricing models for investment decisions. I’m particularly interested in when a better prediction changes what we should do.</p>
+    <p>My PhD at University College London explored that question in the design of reliable power systems.</p>
+    <div class="links"><a href="/about/">About me</a><a href="/publications/">Publications</a><a href="https://www.linkedin.com/in/tyma/" class="out">LinkedIn</a></div>
+  </section>
+  <section class="recent" aria-labelledby="latest">
+    <h2 id="latest"><a href="/journal/">Research journal</a></h2>
+    <ul>
+      {% for note in site.posts limit: 3 %}
+      <li><a href="{{ note.url }}"><time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: '%-d %b %Y' }}</time>{{ note.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+    <a class="read-all" href="/journal/">All entries →</a>
+  </section>
+</div>
 
-<section class="block" aria-labelledby="selected">
-  <div class="section-head"><h2 id="selected">Selected research</h2><a href="/research/">All research →</a></div>
-  <div class="work-grid">
-    <a class="work" href="/research/#forecast">
-      <div class="eyebrow"><span>01</span> Forecasting</div>
-      <h3>When should you keep a weaker forecast?</h3>
-      <p>Dropping the least accurate of nine forecasts made the average worse on seven of eight hourly series. The key was how their errors moved together.</p>
-      <span class="more">Forecast combination <span aria-hidden="true">→</span></span>
-    </a>
-    <a class="work" href="/research/#pricing">
-      <div class="eyebrow"><span>02</span> Pricing</div>
-      <h3>How do you price three years of GPU rental?</h3>
-      <p>New hardware changes how much it costs to run the same workload. I use that cost to reassess a GPU rental forward.</p>
-      <span class="more">Forward valuation <span aria-hidden="true">→</span></span>
-    </a>
-    <a class="work" href="/research/#risk">
-      <div class="eyebrow"><span>03</span> Risk</div>
-      <h3>Can 36 days stand in for a year?</h3>
-      <p>In my UCL research, 24–36 carefully chosen days reproduced the full 8,760-hour planning benchmark within 1–3%.</p>
-      <span class="more">Stochastic optimisation <span aria-hidden="true">→</span></span>
-    </a>
-  </div>
-</section>
-
-<section class="block split">
-  <div><h2>Research in code</h2><p class="aside">Three Python projects with synthetic data.</p><a class="out" href="https://github.com/TianyMa">GitHub profile</a></div>
+<section class="block split catalogue">
+  <div><h2>Selected research</h2><a class="read-all" href="/research/">All research →</a></div>
   <div class="items">
-    <article><h3><a class="out" href="https://github.com/TianyMa/Uncertainty-Valuation/blob/main/examples/run_demo.py">Scenario valuation</a></h3><p>Compare a design chosen for average conditions with one built for stress across eight simulated weeks.</p></article>
-    <article><h3><a class="out" href="https://github.com/TianyMa/DCResilience/blob/main/tests/test_sizing.py">Testing a storage model</a></h3><p>Starting every battery half full gives larger batteries more free energy. These tests check for that bias.</p></article>
-    <article><h3><a class="out" href="https://github.com/TianyMa/LifecycleValuation/blob/main/degradation.py">Time to a threshold</a></h3><p>Estimate when a cell will reach a voltage limit from the first part of its operating history.</p></article>
+    <article><h3><a href="/research/#forecast">Combining forecasts</a></h3><p>How much weight should a weaker forecast get when its errors differ from those of a stronger model?</p></article>
+    <article><h3><a href="/research/#pricing">Pricing compute capacity</a></h3><p>A faster processor can cost more per hour and less per completed task. That distinction changes how I compare rental prices.</p></article>
+    <article><h3><a href="/research/#risk">Optimisation under uncertainty</a></h3><p>In my UCL research, 24–36 representative days reproduced the full 8,760-hour planning benchmark within 1–3%.</p></article>
   </div>
 </section>
-<section class="block split">
-  <h2>Background</h2>
-  <div><p class="intro">I’m a Senior Quantitative Researcher at CATL. Before that, I worked on stochastic optimisation at UCL and collaborated with Huawei’s European Research Institute and GEIRI Europe.</p>
-  <div class="links"><a href="/about/">Experience &amp; education →</a><a href="/publications/">Publications →</a></div></div>
+<section class="block split catalogue">
+  <div><h2>Public code</h2><a class="read-all out" href="https://github.com/TianyMa">GitHub profile</a></div>
+  <div class="items">
+    <article><h3><a class="out" href="https://github.com/TianyMa/Uncertainty-Valuation/blob/main/src/uncertainty.py">Simulating correlated prices</a></h3><p>Generate synthetic electricity and carbon prices with correlated shocks, mean reversion and price floors.</p></article>
+    <article><h3><a class="out" href="https://github.com/TianyMa/DCResilience/blob/main/tests/test_sizing.py">Testing a storage model</a></h3><p>Check whether a larger battery gets an unfair advantage from its starting energy.</p></article>
+    <article><h3><a class="out" href="https://github.com/TianyMa/LifecycleValuation/blob/main/degradation.py">Time to a voltage threshold</a></h3><p>Compare the early voltage histories of simulated cells with estimates of when each will reach a specified limit.</p></article>
+  </div>
 </section>
 {% include invitation.html %}

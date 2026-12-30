@@ -190,7 +190,21 @@ compress_html:
 exclude:
   - FACTS_REQUIRING_VERIFICATION.md
   - _posts/Template.txt
+  # Only the edited journal editions appear on the public site.
+  - _posts/2024-01-03-Welcome.md
+  - _posts/2024-01-01-hello-Haotian.md
+  - _posts/2025-08-17-17082025.md
+  - _posts/2026-03-13-13032026.md
+  - _posts/2025-05-18-18052025.md
+  - _posts/2025-11-19-19112025.md
   - images/2024
+  - images/2025
+  - images/0124.jpg
+  - images/UCL-2024/haotian-portrait.jpg
+  - images/UCL-2024/supervisor-catalina-spataru.png
+  - images/profile-seu-2018.jpg
+  - images/lenovo-legion-laptop.webp
+  - images/XP.webp
   - images/UCL-2024/ucl-decarbonization-research.webp
   - images/UCL-2024/shanghai-jiaotong-university.webp
   - images/UCL-2024/sjtu-ucl-joint-framework.webp

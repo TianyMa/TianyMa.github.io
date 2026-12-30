@@ -13,12 +13,11 @@ description: Tianyi Ma, London-based quantitative researcher at CATL. Experience
   <h2>Experience</h2>
   <div class="items">
     <article><h3>CATL</h3><div class="meta">Senior Quantitative Researcher · Investment Management Department · Sep 2026–present</div>
-    <p>I assess whether new technologies are worth investing in. For data centres, I use the shadow price of a power constraint to value one extra megawatt. I also compare the cost of securing an earlier grid connection with the rental income lost while GPUs sit idle.</p>
-    <p>In company research, I’ve used ten years of accounts from more than 20 listed firms to compare how a price war affected margins at integrated producers and independent storage integrators.</p></article>
+    <p>I assess investments in new technologies. My work combines company accounts with models of how equipment operates. For example, I study how the value of an additional unit of power changes with the workload a data centre needs to serve.</p></article>
     <article><h3>University College London</h3><div class="meta">Doctoral research · London · Nov 2024–Jul 2026</div>
     <p>I built a two-stage stochastic optimisation model. The first stage chose capacity before prices and demand were known. The second scheduled operations under each scenario. I used Benders decomposition to solve the scenarios in parallel and checked the results against the full model on smaller problems.</p></article>
     <article><h3>Huawei European Research Institute</h3><div class="meta">Research collaboration · Munich · May 2023–May 2025</div>
-    <p>During a collaboration that included a six-month internship in 2024, I estimated battery charge from sensor data and modelled data centre cash flows during outages. I rewrote the Python workflow so scenarios that took days could run overnight, with energy balance and numerical checks in place.</p></article>
+    <p>During a collaboration that included a six-month internship in 2024, I estimated battery charge from sensor data and modelled data centre cash flows during outages. I parallelised scenario runs in Python and checked energy balances and numerical accuracy.</p></article>
     <article><h3>Global Energy Interconnection Research Institute Europe</h3><div class="meta">Collaboration with the University of Birmingham · Berlin and Birmingham · Oct 2021–Apr 2023</div>
     <p>I calibrated mean-reverting models to electricity and carbon prices and simulated joint price paths to estimate storage value. I cross-validated faster approximations for repeated valuations.</p></article>
   </div>

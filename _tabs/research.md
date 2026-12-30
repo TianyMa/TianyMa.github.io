@@ -3,7 +3,7 @@ layout: home-professional
 icon: fas fa-diagram-project
 order: 2
 title: Research
-description: Forecast combination, GPU rental forwards, the cost of power imbalances and stochastic optimisation. Research by Tianyi Ma.
+description: Forecast combination, compute pricing, the cost of power imbalances and stochastic optimisation. Research by Tianyi Ma.
 ---
 
 <header class="sub"><p class="kicker"><span class="rule"></span>Selected work</p><h1>Research</h1>
@@ -14,24 +14,36 @@ description: Forecast combination, GPU rental forwards, the cost of power imbala
   <div class="eyebrow"><span>01</span> Forecasting</div>
   <div class="essay">
     <h2>When should you keep a weaker forecast?</h2>
-    <p>I compared nine forecasts across eight hourly series. When I dropped the least accurate forecast, the simple average became less accurate on seven series. The weaker forecast made different mistakes from the others, so it helped offset their errors.</p>
-    <p>To test whether a model could learn useful weights, I trained boosted trees in successive time windows. At each forecast time I excluded recent errors whose outcomes were still unknown.</p>
-    <aside class="example">
-      <h3>A two-forecast example</h3>
-      <p>Suppose two unbiased forecast errors each have variance 1 and correlation ρ. The variance of their average is</p>
-      <div class="math">Var((ε₁ + ε₂) / 2) = (1 + ρ) / 2.</div>
-      <p>At ρ = 0.98, averaging leaves 99% of the original variance. At ρ = 0.20, it leaves 60%. This illustration assumes equal variances. With unequal variances, the size of each error matters too.</p>
-      <a href="/#model">Change the correlation →</a>
-    </aside>
+    <p>I study how much a forecast adds to the information already available. Two forecasts can have similar individual errors yet produce very different results when combined. It depends on how often they make the same mistakes.</p>
+    <p>In a rolling test, I estimate the weights on past errors and evaluate the combination on the next period. An error becomes usable only when the outcome it refers to is known. A one-day lag can still let future information into a model if the outcome arrives later than that.</p>
+    <a class="read-all" href="/posts/weaker-forecast/">Worked example with unequal variances →</a>
+    <details class="demonstration">
+      <summary>Explore the effect of error correlation</summary>
+      <p>Here the two forecast errors are jointly normal, each with mean zero and variance one. The standard deviation of their average is √((1 + ρ) / 2). Move the slider to vary ρ. The surface height is scaled to its peak.</p>
+  <figure id="model" aria-label="Combining two forecasts">
+    <svg id="surface" viewBox="0 0 600 332" role="img" aria-labelledby="wire-title wire-description">
+      <title id="wire-title">Joint density of two forecast errors</title>
+      <desc id="wire-description">The surface illustrates two standard normal errors. As their correlation increases, the error of their average becomes more dispersed.</desc>
+      <g id="mesh"></g>
+    </svg>
+    <figcaption>
+      <div class="fig-head"><label for="corr">Forecast error correlation</label><output id="rho" for="corr">ρ = +0.45</output></div>
+      <input id="corr" type="range" min="-90" max="90" value="45" step="1" aria-label="Correlation of the two forecast errors" aria-describedby="explain">
+      <div class="fig-foot" id="explain"><span>Two standard normal errors</span><span>SD of mean <b id="sigma">0.851</b></span></div>
+    </figcaption>
+    <noscript><p>For two standard normal errors with correlation 0.45, the standard deviation of their mean is 0.851.</p></noscript>
+  </figure>
+    </details>
+    <script defer src="/assets/js/surface.js"></script>
   </div>
 </section>
 <section class="block split" id="pricing">
-  <div class="eyebrow"><span>02</span> Forward pricing</div>
+  <div class="eyebrow"><span>02</span> Pricing</div>
   <div class="essay">
-    <h2>How do you price three years of GPU rental?</h2>
-    <p>For a hypothetical three-year rental contract for NVIDIA H100s, I estimated a forward price using the cost of new capacity, long-term rental quotes and the break-even rate for used hardware. I gave less weight to estimates with greater uncertainty.</p>
-    <p>The buyer needs a workload completed at a given speed. A faster GPU can cost more per hour and still do that job more cheaply. I compared throughput at matched response speeds and used the cost of an equivalent workload to reprice the contract.</p>
-    <p>To set the bid and offer, I simulated losses on both sides. The short position had higher average losses in the worst 2.5% of scenarios, so I allowed a wider margin on the offer.</p>
+    <h2>What does a unit of compute cost?</h2>
+    <p>I compare GPU rental prices at a fixed level of service. A buyer may need a certain number of requests completed within a response-time limit. An hourly quote alone tells me little about the cost of meeting that requirement.</p>
+    <p>Take an illustrative example. A processor costs 50% more per hour but completes twice as many requests at the same response speed. At full utilisation its cost per request is 1.5 ÷ 2, or 75% of the original cost. If demand is limited to 1.5 times the original throughput, the saving disappears.</p>
+    <p>For a forward price, I want to know when alternative hardware can actually enter service. A cheaper substitute available next year cannot meet demand today.</p>
   </div>
 </section>
 <section class="block split" id="risk">
@@ -49,7 +61,8 @@ description: Forecast combination, GPU rental forwards, the cost of power imbala
   <div class="essay">
     <h2>What does a forecast error cost?</h2>
     <p>I model short-term spot prices for day-ahead power purchases. I evaluate a forecast by what it would cost to settle the difference in real time. The same volume error can be cheap in one hour and expensive in the next.</p>
-    <p>Over a ten-year horizon, I’ve also modelled Texas spot and forward electricity prices to study how much projected data centre demand the forward curve already reflects.</p>
+    <p>In my work on Texas electricity markets, I’ve also studied how much expected demand growth is already reflected in forward prices. The timing of that growth matters when the cost of meeting demand varies across hours.</p>
+    <div class="links"><a href="/posts/price-correlation/">Simulated prices →</a><a href="/posts/same-demand/">The cost of timing →</a></div>
   </div>
 </section>
 {% include invitation.html %}

@@ -1,0 +1,16 @@
+---
+layout: home-professional
+---
+<article class="note-page">
+  <header>
+    <a class="return" href="/journal/#year-{{ page.date | date: '%Y' }}">← Research journal</a>
+    <p class="dateline"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %B %Y' }}</time> · {{ page.topic | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="byline">Tianyi Ma · {{ page.edition | escape }}</p>
+  </header>
+  <div class="note-body">{{ content }}</div>
+  <nav class="step" aria-label="Adjacent entries">
+    {% if page.previous %}<a href="{{ page.previous.url }}"><span>← Earlier</span>{{ page.previous.title | escape }}</a>{% endif %}
+    {% if page.next %}<a class="later" href="{{ page.next.url }}"><span>Later →</span>{{ page.next.title | escape }}</a>{% endif %}
+  </nav>
+</article>

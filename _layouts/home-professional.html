@@ -26,12 +26,12 @@
   <header class="mast wrap">
     <a class="brand" href="/" aria-label="Tianyi Ma home"><img src="/assets/img/profile.png" width="56" height="56" alt="" draggable="false">Tianyi Ma</a>
     <nav aria-label="Main">
-      {% assign items = 'Research,About,Publications' | split: ',' %}
+      {% assign items = 'Research,Journal,About,Publications' | split: ',' %}
       {% for item in items %}
       {% assign url = item | downcase | prepend: '/' | append: '/' %}
-      <a href="{{ url }}"{% if page.url == url %} aria-current="page"{% endif %}>{{ item }}</a>
+      <a href="{{ url }}"{% if page.url == url %} aria-current="page"{% elsif page.layout == 'journal-note' and item == 'Journal' %} aria-current="location"{% endif %}>{{ item }}</a>
       {% endfor %}
-      <a href="https://github.com/TianyMa" class="out">GitHub</a>
+      <a href="https://github.com/TianyMa" class="out nav-code">GitHub</a>
     </nav>
     <div class="tools">
       <button id="colour" type="button" aria-label="Switch colour theme" title="Switch colour theme" hidden>
@@ -46,7 +46,8 @@
   <footer class="wrap base">
     <span>© {{ site.time | date: '%Y' }} Tianyi Ma</span>
     <nav aria-label="Further links">
-      <a href="/archives/">Archive</a>
+      <a href="/journal/">Journal</a>
+      <a class="out" href="https://github.com/TianyMa">GitHub</a>
       <a class="out" href="https://scholar.google.com/citations?user=xWDB92cAAAAJ">Scholar</a>
       <a class="out" href="https://www.linkedin.com/in/tyma/">LinkedIn</a>
       <a href="/contact/">Contact</a>
